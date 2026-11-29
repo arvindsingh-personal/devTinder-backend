@@ -35,7 +35,6 @@ authRouter.post("/login", async(req, res) => {
             throw new Error("Invalid credentials");
         }
         const isValid = await user.validatePassword(password);
-        console.log("isvalid", isValid)
         if(isValid) {
             // Create a JWT Token
             const token = await user.getJWT();

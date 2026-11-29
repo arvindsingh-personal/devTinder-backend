@@ -72,7 +72,6 @@ profileRouter.patch("/profile/edit", userAuth, async(req, res) => {
         const loggedInUser = req.user;
         Object.keys(req.body).every((key) => (loggedInUser[key] = req.body[key]));
         await loggedInUser.save();
-        console.log(loggedInUser)
         res.send({
             message: `${loggedInUser.firstName}'s profile updated successfully!`,
             data: loggedInUser

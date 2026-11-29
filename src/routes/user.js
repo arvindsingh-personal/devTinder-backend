@@ -75,13 +75,10 @@ userRouter.get("/user/feed", userAuth, async (req, res) => {
             hideUsersFromFeed.add(request.toUserId.toString())
         });
         hideUsersFromFeed.add(loggedInUser._id.toString());
-        console.log("hideUsersFromFeed", hideUsersFromFeed);
 
         const users = await User.find({
             _id: { $nin: Array.from(hideUsersFromFeed)}
         }).select(USER_SAFE_DATA).skip(skip).limit(limit);
-
-        console.log("users", users);
 
         res.json({
             message: "User feed fetched successfully!",
