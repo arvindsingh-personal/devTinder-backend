@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const connectDB = require("./config/database");
 const User = require('./models/user');
@@ -13,11 +14,11 @@ const userRouter = require('./routes/user');
 const cors = require("cors");
 
 const app = express();
-const PORT = 9000;
+const PORT = process.env.PORT || 9000;
 
 app.use(
     cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CORS_ORIGIN,
     credentials: true
 })
 );
