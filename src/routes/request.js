@@ -2,6 +2,7 @@ const express = require("express");
 const { userAuth } = require("../middlewares/auth");
 const ConnectionRequest = require("../models/connectionRequest");
 const User = require("../models/user");
+const sendEmail = require("../utils/sendEmail");
 
 const requestRouter = express.Router();
 
@@ -35,6 +36,14 @@ requestRouter.post("/request/send/:status/:toUserId", userAuth, async(req, res) 
             fromUserId, toUserId, status
         })
         const data = await request.save();
+        
+        const body = status === "interested" 
+        ? `${req.user.firstName} is interested in ${toUser.firstName}`
+        : `${req.user.firstName} has ignored ${toUser.firstName}`;
+        const emailRes = await sendEmail.run("A new friend request from " + req.user.firstName, body);
+
+        console.log(emailRes);
+
 
         res.json({
             message: "Connection request sent successfully!",
